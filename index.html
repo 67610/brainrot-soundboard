@@ -1,0 +1,117 @@
+<h1>🧠🔥 BRAINROT MEME BOARD 🔥🧠</h1>
+
+<div class="controls">
+  <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+  <button onclick="playRandom()">🎲 Random</button>
+  <button onclick="toggleBrainrot()">🧠 Brainrot Mode</button>
+  <input type="file" id="upload" accept="audio/*">
+</div>
+
+<div class="soundboard">
+  <button onclick="playSound('bruh')">1️⃣ Bruh</button>
+  <button onclick="playSound('boom')">2️⃣ Boom</button>
+  <button onclick="playSound('wow')">3️⃣ Wow</button>
+</div>
+
+<audio id="bruh" src="https://www.myinstants.com/media/sounds/movie_1.mp3"></audio>
+<audio id="boom" src="https://www.myinstants.com/media/sounds/vine-boom.mp3"></audio>
+<audio id="wow" src="https://www.myinstants.com/media/sounds/anime-wow-sound-effect.mp3"></audio>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(45deg, purple, blue);
+  color: white;
+  transition: 0.3s;
+}
+
+h1 {
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 20px cyan; }
+}
+
+.soundboard button {
+  padding: 15px;
+  margin: 10px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.soundboard button:hover {
+  transform: scale(1.1);
+}
+
+.controls {
+  margin-bottom: 20px;
+}
+
+.brainrot {
+  animation: shake 0.1s infinite;
+  background: linear-gradient(90deg, red, yellow, lime, cyan, magenta);
+}
+
+@keyframes shake {
+  0% { transform: translate(2px, 2px); }
+  50% { transform: translate(-2px, -2px); }
+  100% { transform: translate(2px, -2px); }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .soundboard button {
+    display: block;
+    width: 80%;
+    margin: 10px auto;
+  }
+}
+</style>
+
+<script>
+const sounds = ["bruh", "boom", "wow"];
+const volumeSlider = document.getElementById("volume");
+
+function playSound(id) {
+  const sound = document.getElementById(id);
+  sound.volume = volumeSlider.value;
+  sound.currentTime = 0;
+  sound.play();
+}
+
+function playRandom() {
+  const random = sounds[Math.floor(Math.random() * sounds.length)];
+  playSound(random);
+}
+
+function toggleBrainrot() {
+  document.body.classList.toggle("brainrot");
+}
+
+// Keyboard shortcuts
+document.addEventListener("keydown", function(e) {
+  if (e.key === "1") playSound("bruh");
+  if (e.key === "2") playSound("boom");
+  if (e.key === "3") playSound("wow");
+  if (e.key === "r") playRandom();
+});
+
+// Upload custom sound
+document.getElementById("upload").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    const url = URL.createObjectURL(file);
+    const audio = new Audio(url);
+    audio.volume = volumeSlider.value;
+    audio.play();
+  }
+});
+</script>
